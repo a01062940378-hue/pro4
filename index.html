@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>괴도의 두 번째 수수께끼</title>
+    <style>
+        body {
+            font-family: 'Apple SD Gothic Neo', 'Pretendard', sans-serif;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        .container {
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-shadow: 0 0 10px rgba(231, 76, 60, 0.4);
+        }
+
+        .message-box {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 5px solid #f1c40f;
+            padding: 25px 20px;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.8;
+            border-radius: 4px;
+            margin-bottom: 25px;
+            color: #ecf0f1;
+            word-break: keep-all;
+        }
+
+        /* 입력 및 버튼 영역 */
+        .input-area {
+            margin-top: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #7f8c8d;
+            background: #2c3e50;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #34db98;
+        }
+
+        .btn {
+            background: #34db98;
+            color: #1a1a1a;
+            border: none;
+            padding: 15px 35px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(52, 219, 152, 0.4);
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 정답 맞췄을 때 나오는 최종 목적지 안내 영역 (처음엔 숨김) */
+        #final-destination {
+            display: none;
+            margin-top: 30px;
+            padding: 25px;
+            background: #2c3e50;
+            border-radius: 12px;
+            border: 2px solid #f1c40f;
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .destination-title {
+            color: #f1c40f;
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .destination-address {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>[초록 신사를 찾아라]</h2>
+        
+        <div class="message-box">
+            🕵️‍♂️ <strong>[괴도 X의 메시지]</strong><br><br>
+            밥은 맛있게 먹었나? 나는 지금 아주 거대한 창고에 왔는데 여긴 거인들이 살고 있는 것처럼 모든 것들이 크고 많구만.<br><br>
+            나는 여기에 있는 초록신사를 만나러 왔다네.<br>
+            나는 그 친구를 <strong>'조니'</strong>라고 부른다네.<br><br>
+            그의 풀네임을 맞춰보겠나?
+        </div>
+
+        <div class="input-area" id="input-section">
+            <input type="text" id="answer" placeholder="초록 신사의 풀네임 입력">
+            <button class="btn" onclick="checkAnswer()">정답 확인</button>
+        </div>
+
+        <!-- 최종 목적지 안내 (정답 시 등장) -->
+        <div id="final-destination">
+            <div class="destination-title">📍 [최종 목적지 좌표 확인]</div>
+            <div class="destination-address">
+                경상북도 경주시<br>
+                엑스포로 45
+            </div>
+            <div style="margin-top: 15px; font-size: 14px; color: #bdc3c7;">
+                (진짜 반지가 숨겨진 곳으로 이동하세요!)
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function checkAnswer() {
+            // 입력값에서 공백 제거
+            let ans = document.getElementById('answer').value.trim().replace(/ /g, "");
+
+            // '조니워커' 또는 '조니워커그린라벨'을 정답으로 인정
+            if (ans === "조니워커" || ans === "조니워커그린라벨" || ans === "조니워커그린") {
+                alert("정답입니다! 초록 신사의 정체를 밝혀냈습니다! 🎉\n\n최종 목적지의 좌표를 오픈합니다.");
+                
+                // 입력창과 버튼 숨기기
+                document.getElementById('input-section').style.display = 'none';
+                
+                // 최종 목적지 주소 나타내기
+                document.getElementById('final-destination').style.display = 'block';
+            } else {
+                alert("❌ 정답이 아닙니다. 술 코너를 조금 더 자세히 살펴보시지!");
+            }
+        }
+    </script>
+
+</body>
+</html>
